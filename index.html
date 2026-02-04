@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kav.bio — Organize seus links</title>
+  
+  <!-- ===== PREVIA / EMBED ===== -->
+  <meta name="description" content="kav.bio é uma plataforma de páginas de links personalizadas para criadores de conteúdo, streamers e artistas.">
+  <meta name="theme-color" content="#c2a26e">
+
+  <!-- Open Graph (Discord, WhatsApp, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kav.bio/">
+  <meta property="og:title" content="kav.bio — Organize seus links">
+  <meta property="og:description" content="Crie sua página de links personalizada com identidade visual profissional. Todos os seus links em um só lugar.">
+  <meta property="og:image" content="https://imgur.com/MwTm1Px.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="kav.bio — Organize seus links">
+  <meta name="twitter:description" content="Todos os seus links em um só lugar com design profissional.">
+  <meta name="twitter:image" content="https://imgur.com/MwTm1Px.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: #f5efe6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(rgba(40,30,20,0.78), rgba(40,30,20,0.78)),
+        url("https://images.unsplash.com/photo-1505409859467-3a796fd5798e") center / cover no-repeat fixed;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== MENU TOPO ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 5;
+      backdrop-filter: blur(10px);
+      background: rgba(0,0,0,0.35);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span {
+      color: #c2a26e;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: #f5efe6;
+      opacity: 0.7;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background: #c2a26e;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: #c2a26e;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 140px 24px 40px;
+      text-align: center;
+    }
+
+    /* LOGO DA PLATAFORMA */
+    .brand-logo {
+      width: 120px;
+      margin: 0 auto 22px;
+      display: block;
+      filter: drop-shadow(0 0 18px rgba(194,162,110,0.35));
+    }
+
+    .logo {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .logo span {
+      color: #c2a26e;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      opacity: 0.8;
+      margin-bottom: 40px;
+    }
+
+    .description {
+      font-size: 16px;
+      line-height: 1.7;
+      opacity: 0.9;
+      margin-bottom: 50px;
+    }
+
+    .description strong {
+      color: #c2a26e;
+      font-weight: 600;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f5efe6;
+      text-decoration: none;
+      border-radius: 14px;
+      background: rgba(194,162,110,0.18);
+      border: 1px solid rgba(194,162,110,0.45);
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+      box-shadow: 0 0 20px rgba(194,162,110,0.15);
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 12px rgba(194,162,110,0.45),
+        0 0 28px rgba(194,162,110,0.35);
+    }
+
+    .cta img {
+      width: 22px;
+      height: 22px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 13px;
+      opacity: 0.55;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(0,0,0,0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    footer strong {
+      color: #c2a26e;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+  <header>
+    <div class="nav">
+      <div class="nav-logo">kav<span>.bio</span></div>
+      <div class="nav-links">
+        <a href="https://kav.bio/creditos">Créditos</a>
+        <a href="https://kav.bio/store">Store</a>
+        <a href="https://kav.bio/terms">Termos</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <img class="brand-logo" src="https://imgur.com/lwCrU6s.png" alt="kav.bio logo">
+
+    <div class="logo">kav<span>.bio</span></div>
+    <div class="subtitle">Todos os seus links. Um só lugar.</div>
+
+    <div class="description">
+      A <strong>kav.bio</strong> foi criada para ajudar <strong>criadores de conteúdo, artistas,
+      streamers e muito mais</strong> a organizarem todos os seus links em uma única página,
+      com identidade visual, estilo e presença digital.
+      <br><br>
+      Para adquirir sua página personalizada, basta entrar em nosso
+      <strong>servidor do Discord</strong> e realizar seu cadastro através do
+      <strong>bot oficial</strong>.
+      <br><br>
+      Caso seja aprovado, você será avisado diretamente no servidor e poderá
+      abrir um <strong>ticket</strong>, onde aguardará o desenvolvedor entrar em contato
+      para solicitar seus <strong>links, imagem e tema</strong>.
+    </div>
+
+    <a class="cta" href="https://discord.gg/3UjjXC7Ccm" target="_blank">
+      <img src="https://cdn.simpleicons.org/discord/white">
+      Entrar no Discord
+    </a>
+  </main>
+
+  <footer>
+    © 2026 • <strong>kav.bio</strong> — Plataforma oficial de páginas de links<br>
+    Desenvolvido e administrado por <strong>KAV</strong>
+  </footer>
+
+</body>
+</html>
